@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LernHoch — Nachhilfe & Online-Unterricht</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,300;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --white: #ffffff;
+    --dark: #1a1a2e;
+    --navy: #16213e;
+    --teal: #0f7173;
+    --teal-light: #e8f4f4;
+    --teal-mid: #c5e0e0;
+    --amber: #e07b39;
+    --amber-light: #fdf0e8;
+    --text: #3a3a4a;
+    --grey: #7a7a8a;
+    --border: #e2ddd8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* DEMO BANNER */
+  .demo-banner {
+    background: var(--dark);
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .demo-banner span { opacity: 0.5; margin: 0 8px; }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .logo span { color: var(--teal); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--grey);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--grey);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all 0.3s;
+  }
+  .lang-toggle:hover { border-color: var(--teal); color: var(--teal); }
+
+  .nav-cta {
+    background: var(--teal);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--dark); }
+
+  /* HERO */
+  .hero {
+    background: var(--white);
+    padding: 80px 60px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    overflow: hidden;
+  }
+
+  .hero-left { padding-bottom: 80px; }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-light);
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    letter-spacing: 0.03em;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--grey);
+    max-width: 440px;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--dark); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+  .hero-right {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-card-stack { position: relative; width: 100%; padding-bottom: 60px; }
+
+  .floating-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    position: absolute;
+  }
+
+  .card-main {
+    background: var(--dark);
+    color: white;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    margin: 0 auto;
+    width: 280px;
+  }
+  .card-main .icon { font-size: 56px; margin-bottom: 16px; }
+  .card-main h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .card-main p { font-size: 13px; opacity: 0.6; }
+
+  .card-online {
+    top: 20px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .online-dot {
+    width: 8px; height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .card-subjects {
+    bottom: 80px;
+    left: -20px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    max-width: 180px;
+  }
+  .subject-tag {
+    background: var(--teal-light);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  .hero-stats-row {
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    margin-top: 0;
+  }
+  .stat-box {
+    padding: 32px 40px;
+    border-right: 1px solid var(--border);
+  }
+  .stat-box:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--teal);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 13px; color: var(--grey); }
+
+  /* SUBJECTS */
+  .subjects {
+    padding: 100px 60px;
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--teal); }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--grey);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  .level-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+  .level-tab {
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--grey);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all 0.3s;
+  }
+  .level-tab.active {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+  }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .subject-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .subject-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(15,113,115,0.1);
+  }
+
+  .subject-emoji { font-size: 32px; margin-bottom: 16px; display: block; }
+  .subject-name {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .subject-age { font-size: 13px; color: var(--grey); }
+
+  /* FORMAT */
+  .format {
+    background: var(--dark);
+    color: white;
+    padding: 100px 60px;
+  }
+  .format .section-title { color: white; }
+  .format .section-sub { color: rgba(255,255,255,0.5); }
+  .format .section-label { color: var(--teal-mid); }
+
+  .format-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .format-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 40px;
+    transition: border-color 0.3s;
+  }
+  .format-card:hover { border-color: var(--teal); }
+
+  .format-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(15,113,115,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .format-name {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .format-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 24px;
+  }
+
+  .format-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .format-features li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .format-features li::before {
+    content: '✓';
+    color: var(--teal-mid);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  /* HOW IT WORKS */
+  .how {
+    padding: 100px 60px;
+    background: var(--white);
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    position: relative;
+  }
+  .how-grid::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .how-step { padding: 0 24px; text-align: center; }
+
+  .step-num {
+    width: 72px;
+    height: 72px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--teal);
+    margin: 0 auto 24px;
+    background: var(--white);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+  .step-desc { font-size: 13px; color: var(--grey); line-height: 1.6; }
+
+  /* ABOUT */
+  .about {
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    background: var(--teal-light);
+    border-radius: 24px;
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  .about-avatar {
+    width: 120px;
+    height: 120px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    margin: 0 auto 24px;
+  }
+
+  .about-name {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .about-role { font-size: 14px; color: var(--teal); font-weight: 500; margin-bottom: 24px; }
+
+  .about-badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    background: white;
+    border: 1px solid var(--teal-mid);
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 12px;
+  }
+
+  .about-right h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(34px, 4vw, 50px);
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .about-right h2 em { font-style: italic; color: var(--teal); }
+
+  .about-right p {
+    font-size: 15px;
+    color: var(--grey);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .about-list { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .about-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .about-list li span:first-child {
+    color: var(--teal);
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: -2px;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--bg);
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-left h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .contact-left h2 em { font-style: italic; color: var(--teal); }
+  .contact-left p { font-size: 15px; color: var(--grey); line-height: 1.7; margin-bottom: 40px; }
+
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-form {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px;
+  }
+
+  .form-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 32px;
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 13px 16px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--teal); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select option { background: white; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 8px;
+  }
+  .btn-submit:hover { background: var(--dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    padding: 32px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+  }
+  .footer-logo span { color: var(--teal-mid); }
+  footer p { font-size: 13px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    animation: fadeUp 0.7s ease forwards;
+    opacity: 0;
+  }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 60px 24px 0; }
+    .hero-right { display: none; }
+    .hero-stats-row { grid-template-columns: 1fr 1fr; }
+    .subjects { padding: 60px 24px; }
+    .subjects-grid { grid-template-columns: 1fr 1fr; }
+    .format { padding: 60px 24px; }
+    .format-grid { grid-template-columns: 1fr; }
+    .how { padding: 60px 24px; }
+    .how-grid { grid-template-columns: 1fr 1fr; }
+    .how-grid::before { display: none; }
+    .about { padding: 60px 24px; grid-template-columns: 1fr; }
+    .contact { padding: 60px 24px; grid-template-columns: 1fr; }
+    footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- DEMO BANNER -->
+<div class="demo-banner">
+  📚 PORTFOLIO DEMO <span>|</span> <span id="banner-text">Dies ist eine Beispielwebsite — alle Angaben sind fiktiv</span> <span>|</span> Erstellt von Kangshifu auf Fiverr
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Lern<span>Hoch</span></div>
+  <ul class="nav-links">
+    <li><a href="#subjects" id="nav-subjects">Fächer</a></li>
+    <li><a href="#how" id="nav-how">Ablauf</a></li>
+    <li><a href="#about" id="nav-about">Über mich</a></li>
+    <li><a href="#contact" id="nav-contact">Kontakt</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="lang-toggle" onclick="toggleLang()">
+      <span id="flag">🇬🇧</span>
+      <span id="lang-label">EN</span>
+    </button>
+    <a href="#contact" class="nav-cta" id="nav-cta">Jetzt buchen</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-pill" id="hero-pill">🎓 Nachhilfe für Kinder & Erwachsene</div>
+    <h1 id="hero-h1">Lern smarter.<br><em>Wachse schneller.</em></h1>
+    <p class="hero-desc" id="hero-desc">Persönlicher Unterricht, der wirklich funktioniert — online und vor Ort. Maßgeschneidert für dein Tempo, deine Ziele und deinen Lernstil.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary" id="hero-btn1">Kostenlose Beratung</a>
+      <a href="#subjects" class="btn-outline" id="hero-btn2">Fächer ansehen</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card-stack">
+      <div class="card-main" style="margin-left:40px; margin-top: 40px;">
+        <div class="icon">👩‍🏫</div>
+        <h3 id="card-title">Persönlicher Unterricht</h3>
+        <p id="card-sub">Online & vor Ort</p>
+      </div>
+      <div class="floating-card card-online" style="top:10px; right: 20px;">
+        <div class="online-dot"></div>
+        <span id="card-online-text">Online verfügbar</span>
+      </div>
+      <div class="floating-card card-subjects" style="bottom: 30px; left: 0;">
+        <span class="subject-tag">Mathe</span>
+        <span class="subject-tag">Englisch</span>
+        <span class="subject-tag">Deutsch</span>
+        <span class="subject-tag">Physik</span>
+        <span class="subject-tag">Chemie</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="hero-stats-row">
+  <div class="stat-box">
+    <span class="stat-num">8+</span>
+    <span class="stat-label" id="stat1">Jahre Erfahrung</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-num">8</span>
+    <span class="stat-label" id="stat2">Fächer verfügbar</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-num">Online</span>
+    <span class="stat-label" id="stat3">& Vor Ort</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-num">Mo–Sa</span>
+    <span class="stat-label" id="stat4">Verfügbar</span>
+  </div>
+</div>
+
+<!-- SUBJECTS -->
+<section class="subjects" id="subjects">
+  <div class="section-label" id="subj-label">Was ich unterrichte</div>
+  <h2 class="section-title" id="subj-title">Alle <em>Fächer</em>, alle Altersgruppen</h2>
+  <p class="section-sub" id="subj-sub">Von Grundschule bis Abitur und Studium — ich passe den Unterricht an das Niveau und die Bedürfnisse jedes Schülers an.</p>
+
+  <div class="level-tabs">
+    <button class="level-tab active" id="tab-all">Alle</button>
+    <button class="level-tab" id="tab-kids">Kinder (6–12)</button>
+    <button class="level-tab" id="tab-teen">Jugendliche (13–18)</button>
+    <button class="level-tab" id="tab-adult">Erwachsene</button>
+  </div>
+
+  <div class="subjects-grid">
+    <div class="subject-card">
+      <span class="subject-emoji">➕</span>
+      <div class="subject-name" id="s1">Mathematik</div>
+      <div class="subject-age" id="s1a">Alle Altersgruppen</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-emoji">🔤</span>
+      <div class="subject-name" id="s2">Englisch</div>
+      <div class="subject-age" id="s2a">Alle Altersgruppen</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-emoji">📝</span>
+      <div class="subject-name" id="s3">Deutsch</div>
+      <div class="subject-age" id="s3a">6–18 Jahre</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-emoji">⚗️</span>
+      <div class="subject-name" id="s4">Chemie</div>
+      <div class="subject-age" id="s4a">13–18 + Studium</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-emoji">⚡</span>
+      <div class="subject-name" id="s5">Physik</div>
+      <div class="subject-age" id="s5a">13–18 + Studium</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-emoji">💻</span>
+      <div class="subject-name" id="s6">Informatik</div>
+      <div class="subject-age" id="s6a">Alle Altersgruppen</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-emoji">🌍</span>
+      <div class="subject-name" id="s7">Geografie</div>
+      <div class="subject-age" id="s7a">6–18 Jahre</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-emoji">📖</span>
+      <div class="subject-name" id="s8">Lerncoaching</div>
+      <div class="subject-age" id="s8a">Alle Altersgruppen</div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAT -->
+<section class="format" id="format">
+  <div class="section-label" id="fmt-label">Wie du lernst</div>
+  <h2 class="section-title" id="fmt-title">Online oder <em>Vor Ort</em></h2>
+  <p class="section-sub" id="fmt-sub">Du entscheidest, wie du am besten lernst. Ich bringe die Qualität zu dir.</p>
+
+  <div class="format-grid">
+    <div class="format-card">
+      <div class="format-icon">💻</div>
+      <div class="format-name" id="fmt1-name">Online-Unterricht</div>
+      <p class="format-desc" id="fmt1-desc">Flexibel von zu Hause aus lernen — mit professionellem Whiteboard, geteiltem Bildschirm und interaktiven Übungen.</p>
+      <ul class="format-features">
+        <li id="f1a">Zoom oder Google Meet</li>
+        <li id="f1b">Digitales Whiteboard</li>
+        <li id="f1c">Aufzeichnung auf Wunsch</li>
+        <li id="f1d">Flexible Terminplanung</li>
+        <li id="f1e">Weltweit verfügbar</li>
+      </ul>
+    </div>
+    <div class="format-card">
+      <div class="format-icon">🏠</div>
+      <div class="format-name" id="fmt2-name">Vor-Ort-Unterricht</div>
+      <p class="format-desc" id="fmt2-desc">Persönlicher Unterricht bei dir zu Hause oder an einem vereinbarten Ort — für maximale Konzentration und Lerneffekt.</p>
+      <ul class="format-features">
+        <li id="f2a">Bei dir zu Hause</li>
+        <li id="f2b">Bibliothek oder Café möglich</li>
+        <li id="f2c">Umkreis bis 20 km</li>
+        <li id="f2d">Materialien inklusive</li>
+        <li id="f2e">Persönliche Betreuung</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-label" id="how-label">So einfach geht's</div>
+  <h2 class="section-title" id="how-title">In 4 Schritten zum <em>Erfolg</em></h2>
+
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="step-num">1</div>
+      <div class="step-title" id="step1-title">Beratungsgespräch</div>
+      <p class="step-desc" id="step1-desc">Kostenloses Erstgespräch — wir besprechen Ziele, Schwächen und den besten Lernansatz.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">2</div>
+      <div class="step-title" id="step2-title">Lernplan erstellen</div>
+      <p class="step-desc" id="step2-desc">Ich erstelle einen individuellen Plan, der zu deinem Tempo und Stundenplan passt.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">3</div>
+      <div class="step-title" id="step3-title">Unterricht starten</div>
+      <p class="step-desc" id="step3-desc">Wir starten mit dem ersten Kurs — online oder vor Ort, ganz nach deinen Wünschen.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">4</div>
+      <div class="step-title" id="step4-title">Fortschritte feiern</div>
+      <p class="step-desc" id="step4-desc">Regelmäßige Feedback-Gespräche und Anpassungen — bis du dein Ziel erreicht hast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-avatar">👩‍🏫</div>
+    <div class="about-name">Sarah Müller</div>
+    <div class="about-role" id="about-role">Nachhilfelehrerin & Lerncoach</div>
+    <div class="about-badges">
+      <span class="badge" id="b1">M.Sc. Mathematik</span>
+      <span class="badge" id="b2">8 Jahre Erfahrung</span>
+      <span class="badge" id="b3">Online & Vor Ort</span>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="section-label" id="about-label">Über mich</div>
+    <h2 id="about-h2">Nachhilfe mit <em>Herz</em> und Methode</h2>
+    <p id="about-p1">Ich glaube, dass jeder Schüler das Potenzial hat, erfolgreich zu sein — manchmal braucht es nur den richtigen Ansatz und jemanden, der wirklich zuhört.</p>
+    <p id="about-p2">Mit einem Masterabschluss in Mathematik und über 8 Jahren Unterrichtserfahrung biete ich Unterricht an, der wirklich auf dich zugeschnitten ist — online und vor Ort.</p>
+    <ul class="about-list">
+      <li><span>✓</span> <span id="al1">Individueller Lernplan für jeden Schüler</span></li>
+      <li><span>✓</span> <span id="al2">Geduldig, motivierend und engagiert</span></li>
+      <li><span>✓</span> <span id="al3">Unterricht auf Deutsch und Englisch</span></li>
+      <li><span>✓</span> <span id="al4">Prüfungsvorbereitung inklusive</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <div class="section-label" id="cont-label">Kontakt</div>
+    <h2 id="cont-h2">Bereit zum <em>Starten?</em></h2>
+    <p id="cont-p">Das erste Beratungsgespräch ist kostenlos und unverbindlich. Schreib mir einfach und wir finden den passenden Termin.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <span id="ci1">Deine Stadt & Umgebung</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💻</div>
+        <span id="ci2">Online — weltweit verfügbar</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <span>deine@email.de</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <span id="ci4">Mo–Sa: 8:00 – 20:00 Uhr</span>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-title" id="form-title">Erstgespräch buchen</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label id="lbl-name">Vorname</label>
+        <input type="text" id="inp-name" placeholder="Max">
+      </div>
+      <div class="form-group">
+        <label id="lbl-surname">Nachname</label>
+        <input type="text" id="inp-surname" placeholder="Mustermann">
+      </div>
+    </div>
+    <div class="form-group">
+      <label id="lbl-email">E-Mail</label>
+      <input type="email" placeholder="max@email.de">
+    </div>
+    <div class="form-group">
+      <label id="lbl-subject">Fach</label>
+      <select>
+        <option id="opt1">Mathematik</option>
+        <option id="opt2">Englisch</option>
+        <option id="opt3">Deutsch</option>
+        <option id="opt4">Chemie</option>
+        <option id="opt5">Physik</option>
+        <option id="opt6">Informatik</option>
+        <option id="opt7">Anderes Fach</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label id="lbl-format">Format</label>
+      <select>
+        <option id="fopt1">Online-Unterricht</option>
+        <option id="fopt2">Vor-Ort-Unterricht</option>
+        <option id="fopt3">Beides möglich</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label id="lbl-msg">Nachricht (optional)</label>
+      <textarea id="inp-msg" placeholder="Erzähl mir von deinen Zielen..."></textarea>
+    </div>
+    <button class="btn-submit" id="btn-submit">Kostenlos anfragen</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Lern<span>Hoch</span></div>
+  <p id="footer-text">© 2026 LernHoch — Portfolio-Demo von Kangshifu</p>
+  <p id="footer-sub">Alle Angaben fiktiv</p>
+</footer>
+
+<script>
+  let lang = 'de';
+
+  const translations = {
+    'banner-text': { de: 'Dies ist eine Beispielwebsite — alle Angaben sind fiktiv', en: 'This is a sample website — all details are fictional' },
+    'nav-subjects': { de: 'Fächer', en: 'Subjects' },
+    'nav-how': { de: 'Ablauf', en: 'How It Works' },
+    'nav-about': { de: 'Über mich', en: 'About' },
+    'nav-contact': { de: 'Kontakt', en: 'Contact' },
+    'nav-cta': { de: 'Jetzt buchen', en: 'Book Now' },
+    'hero-pill': { de: '🎓 Nachhilfe für Kinder & Erwachsene', en: '🎓 Tutoring for Kids & Adults' },
+    'hero-desc': { de: 'Persönlicher Unterricht, der wirklich funktioniert — online und vor Ort. Maßgeschneidert für dein Tempo, deine Ziele und deinen Lernstil.', en: 'Personal tutoring that actually works — online and in person. Tailored to your pace, your goals and your learning style.' },
+    'hero-btn1': { de: 'Kostenlose Beratung', en: 'Free Consultation' },
+    'hero-btn2': { de: 'Fächer ansehen', en: 'View Subjects' },
+    'card-title': { de: 'Persönlicher Unterricht', en: 'Personal Tutoring' },
+    'card-sub': { de: 'Online & vor Ort', en: 'Online & In Person' },
+    'card-online-text': { de: 'Online verfügbar', en: 'Available Online' },
+    'stat1': { de: 'Jahre Erfahrung', en: 'Years Experience' },
+    'stat2': { de: 'Fächer verfügbar', en: 'Subjects Available' },
+    'stat3': { de: '& Vor Ort', en: '& In Person' },
+    'stat4': { de: 'Verfügbar', en: 'Available' },
+    'subj-label': { de: 'Was ich unterrichte', en: 'What I Teach' },
+    'subj-sub': { de: 'Von Grundschule bis Abitur und Studium — ich passe den Unterricht an das Niveau und die Bedürfnisse jedes Schülers an.', en: 'From primary school to university — I adapt lessons to each student\'s level and needs.' },
+    'tab-all': { de: 'Alle', en: 'All' },
+    'tab-kids': { de: 'Kinder (6–12)', en: 'Kids (6–12)' },
+    'tab-teen': { de: 'Jugendliche (13–18)', en: 'Teens (13–18)' },
+    'tab-adult': { de: 'Erwachsene', en: 'Adults' },
+    's1': { de: 'Mathematik', en: 'Mathematics' },
+    's1a': { de: 'Alle Altersgruppen', en: 'All ages' },
+    's2': { de: 'Englisch', en: 'English' },
+    's2a': { de: 'Alle Altersgruppen', en: 'All ages' },
+    's3': { de: 'Deutsch', en: 'German' },
+    's3a': { de: '6–18 Jahre', en: 'Ages 6–18' },
+    's4': { de: 'Chemie', en: 'Chemistry' },
+    's4a': { de: '13–18 + Studium', en: 'Ages 13–18 + University' },
+    's5': { de: 'Physik', en: 'Physics' },
+    's5a': { de: '13–18 + Studium', en: 'Ages 13–18 + University' },
+    's6': { de: 'Informatik', en: 'Computer Science' },
+    's6a': { de: 'Alle Altersgruppen', en: 'All ages' },
+    's7': { de: 'Geografie', en: 'Geography' },
+    's7a': { de: '6–18 Jahre', en: 'Ages 6–18' },
+    's8': { de: 'Lerncoaching', en: 'Study Coaching' },
+    's8a': { de: 'Alle Altersgruppen', en: 'All ages' },
+    'fmt-label': { de: 'Wie du lernst', en: 'How You Learn' },
+    'fmt-sub': { de: 'Du entscheidest, wie du am besten lernst. Ich bringe die Qualität zu dir.', en: 'You decide how you learn best. I bring the quality to you.' },
+    'fmt1-name': { de: 'Online-Unterricht', en: 'Online Tutoring' },
+    'fmt1-desc': { de: 'Flexibel von zu Hause aus lernen — mit professionellem Whiteboard, geteiltem Bildschirm und interaktiven Übungen.', en: 'Learn flexibly from home — with a professional whiteboard, screen sharing and interactive exercises.' },
+    'f1a': { de: 'Zoom oder Google Meet', en: 'Zoom or Google Meet' },
+    'f1b': { de: 'Digitales Whiteboard', en: 'Digital whiteboard' },
+    'f1c': { de: 'Aufzeichnung auf Wunsch', en: 'Session recording available' },
+    'f1d': { de: 'Flexible Terminplanung', en: 'Flexible scheduling' },
+    'f1e': { de: 'Weltweit verfügbar', en: 'Available worldwide' },
+    'fmt2-name': { de: 'Vor-Ort-Unterricht', en: 'In-Person Tutoring' },
+    'fmt2-desc': { de: 'Persönlicher Unterricht bei dir zu Hause oder an einem vereinbarten Ort — für maximale Konzentration und Lerneffekt.', en: 'Personal tutoring at your home or an agreed location — for maximum focus and learning.' },
+    'f2a': { de: 'Bei dir zu Hause', en: 'At your home' },
+    'f2b': { de: 'Bibliothek oder Café möglich', en: 'Library or café possible' },
+    'f2c': { de: 'Umkreis bis 20 km', en: 'Up to 20km radius' },
+    'f2d': { de: 'Materialien inklusive', en: 'Materials included' },
+    'f2e': { de: 'Persönliche Betreuung', en: 'Personal support' },
+    'how-label': { de: 'So einfach geht\'s', en: 'How It Works' },
+    'step1-title': { de: 'Beratungsgespräch', en: 'Free Consultation' },
+    'step1-desc': { de: 'Kostenloses Erstgespräch — wir besprechen Ziele, Schwächen und den besten Lernansatz.', en: 'Free first call — we discuss goals, challenges and the best approach to learning.' },
+    'step2-title': { de: 'Lernplan erstellen', en: 'Create a Study Plan' },
+    'step2-desc': { de: 'Ich erstelle einen individuellen Plan, der zu deinem Tempo und Stundenplan passt.', en: 'I create a personalised plan that fits your pace and schedule.' },
+    'step3-title': { de: 'Unterricht starten', en: 'Start Learning' },
+    'step3-desc': { de: 'Wir starten mit dem ersten Kurs — online oder vor Ort, ganz nach deinen Wünschen.', en: 'We start with the first session — online or in person, your choice.' },
+    'step4-title': { de: 'Fortschritte feiern', en: 'Celebrate Progress' },
+    'step4-desc': { de: 'Regelmäßige Feedback-Gespräche und Anpassungen — bis du dein Ziel erreicht hast.', en: 'Regular feedback and adjustments — until you reach your goal.' },
+    'about-label': { de: 'Über mich', en: 'About Me' },
+    'about-role': { de: 'Nachhilfelehrerin & Lerncoach', en: 'Tutor & Learning Coach' },
+    'b1': { de: 'M.Sc. Mathematik', en: 'M.Sc. Mathematics' },
+    'b2': { de: '8 Jahre Erfahrung', en: '8 Years Experience' },
+    'b3': { de: 'Online & Vor Ort', en: 'Online & In Person' },
+    'about-p1': { de: 'Ich glaube, dass jeder Schüler das Potenzial hat, erfolgreich zu sein — manchmal braucht es nur den richtigen Ansatz und jemanden, der wirklich zuhört.', en: 'I believe every student has the potential to succeed — sometimes it just takes the right approach and someone who truly listens.' },
+    'about-p2': { de: 'Mit einem Masterabschluss in Mathematik und über 8 Jahren Unterrichtserfahrung biete ich Unterricht an, der wirklich auf dich zugeschnitten ist — online und vor Ort.', en: 'With a Master\'s degree in Mathematics and over 8 years of teaching experience, I offer lessons that are truly tailored to you — online and in person.' },
+    'al1': { de: 'Individueller Lernplan für jeden Schüler', en: 'Individual study plan for every student' },
+    'al2': { de: 'Geduldig, motivierend und engagiert', en: 'Patient, motivating and dedicated' },
+    'al3': { de: 'Unterricht auf Deutsch und Englisch', en: 'Lessons in German and English' },
+    'al4': { de: 'Prüfungsvorbereitung inklusive', en: 'Exam preparation included' },
+    'cont-label': { de: 'Kontakt', en: 'Contact' },
+    'cont-p': { de: 'Das erste Beratungsgespräch ist kostenlos und unverbindlich. Schreib mir einfach und wir finden den passenden Termin.', en: 'The first consultation is free and non-binding. Just message me and we\'ll find the right time.' },
+    'ci1': { de: 'Deine Stadt & Umgebung', en: 'Your City & Surroundings' },
+    'ci2': { de: 'Online — weltweit verfügbar', en: 'Online — available worldwide' },
+    'ci4': { de: 'Mo–Sa: 8:00 – 20:00 Uhr', en: 'Mon–Sat: 8:00am – 8:00pm' },
+    'form-title': { de: 'Erstgespräch buchen', en: 'Book Free Consultation' },
+    'lbl-name': { de: 'Vorname', en: 'First Name' },
+    'inp-name': { de: 'Max', en: 'John' },
+    'lbl-surname': { de: 'Nachname', en: 'Last Name' },
+    'inp-surname': { de: 'Mustermann', en: 'Smith' },
+    'lbl-email': { de: 'E-Mail', en: 'Email' },
+    'lbl-subject': { de: 'Fach', en: 'Subject' },
+    'opt1': { de: 'Mathematik', en: 'Mathematics' },
+    'opt2': { de: 'Englisch', en: 'English' },
+    'opt3': { de: 'Deutsch', en: 'German' },
+    'opt4': { de: 'Chemie', en: 'Chemistry' },
+    'opt5': { de: 'Physik', en: 'Physics' },
+    'opt6': { de: 'Informatik', en: 'Computer Science' },
+    'opt7': { de: 'Anderes Fach', en: 'Other Subject' },
+    'lbl-format': { de: 'Format', en: 'Format' },
+    'fopt1': { de: 'Online-Unterricht', en: 'Online Tutoring' },
+    'fopt2': { de: 'Vor-Ort-Unterricht', en: 'In-Person Tutoring' },
+    'fopt3': { de: 'Beides möglich', en: 'Either works' },
+    'lbl-msg': { de: 'Nachricht (optional)', en: 'Message (optional)' },
+    'inp-msg': { de: 'Erzähl mir von deinen Zielen...', en: 'Tell me about your goals...' },
+    'btn-submit': { de: 'Kostenlos anfragen', en: 'Request Free Call' },
+    'footer-text': { de: '© 2026 LernHoch — Portfolio-Demo von Kangshifu', en: '© 2026 LernHoch — Portfolio Demo by Kangshifu' },
+    'footer-sub': { de: 'Alle Angaben fiktiv', en: 'All details fictional' },
+  };
+
+  const heroTitles = {
+    de: 'Lern smarter.<br><em>Wachse schneller.</em>',
+    en: 'Learn smarter.<br><em>Grow faster.</em>'
+  };
+
+  const subjTitles = {
+    de: 'Alle <em>Fächer</em>, alle Altersgruppen',
+    en: 'All <em>Subjects</em>, all ages'
+  };
+
+  const fmtTitles = {
+    de: 'Online oder <em>Vor Ort</em>',
+    en: 'Online or <em>In Person</em>'
+  };
+
+  const howTitles = {
+    de: 'In 4 Schritten zum <em>Erfolg</em>',
+    en: '4 Steps to <em>Success</em>'
+  };
+
+  const aboutH2s = {
+    de: 'Nachhilfe mit <em>Herz</em> und Methode',
+    en: 'Tutoring with <em>Heart</em> and Method'
+  };
+
+  const contH2s = {
+    de: 'Bereit zum <em>Starten?</em>',
+    en: 'Ready to <em>Start?</em>'
+  };
+
+  function toggleLang() {
+    lang = lang === 'de' ? 'en' : 'de';
+    document.getElementById('flag').textContent = lang === 'de' ? '🇬🇧' : '🇩🇪';
+    document.getElementById('lang-label').textContent = lang === 'de' ? 'EN' : 'DE';
+
+    for (const [id, vals] of Object.entries(translations)) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        el.placeholder = vals[lang];
+      } else {
+        el.textContent = vals[lang];
+      }
+    }
+
+    document.getElementById('hero-h1').innerHTML = heroTitles[lang];
+    document.getElementById('subj-title').innerHTML = subjTitles[lang];
+    document.getElementById('fmt-title').innerHTML = fmtTitles[lang];
+    document.getElementById('how-title').innerHTML = howTitles[lang];
+    document.getElementById('about-h2').innerHTML = aboutH2s[lang];
+    document.getElementById('cont-h2').innerHTML = contH2s[lang];
+  }
+
+  // Tab switching (visual only)
+  document.querySelectorAll('.level-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
